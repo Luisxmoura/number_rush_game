@@ -42,52 +42,6 @@ In-game messages for combos, mega clusters, and Frenzy activation
 Menu button to return and save your result
 
 
-🚀 Getting Started
-Requirements
-
-Godot Engine 4.2+
-
-Run Locally
-bashgit clone https://github.com/yourusername/sugar-rush-number-fusion.git
-```
-
-1. Open **Godot 4**
-2. Click **Import** and select the `project.godot` file
-3. Press **F5** (or the ▶️ Play button) to run
-
----
-
-## 📁 Project Structure
-```
-sugar-rush-match3/
-├── project.godot              # Godot project configuration
-├── scenes/
-│   ├── Menu.tscn              # Main menu scene
-│   └── Game.tscn              # Game scene
-├── scripts/
-│   ├── Global.gd              # Autoload — persists score history between scenes
-│   ├── Menu.gd                # Menu UI and results display
-│   └── Game.gd                # All game logic (grid, clusters, frenzy, VFX)
-└── README.md
-
-🔧 Key Technical Details
-Colour System
-Uses the golden ratio (φ ≈ 0.618) to map any integer value to a unique hue in HSV colour space:
-gdscriptvar hue = fmod(float(value) * 0.618033988749895, 1.0)
-var color = Color.from_hsv(hue, saturation, brightness)
-This guarantees perceptually distinct colours for every possible tile value, with no palette collisions.
-Cluster Detection
-BFS flood-fill scans the grid for connected groups of same-value tiles. Any group of 3 or more scores and merges.
-Rounded Tiles
-All tile shapes are built procedurally with Polygon2D using a _rounded_rect_poly() helper that approximates rounded corners with 8 arc segments per corner.
-Frenzy Stars
-Star tiles (⭐) spawn rarely via weighted random. Forming a cluster containing star tiles increments the frenzy counter. At 3 stars, Frenzy Mode begins.
-
-📝 License
-MIT — fork it, mod it, ship it!
-
-Built with ❤️ and 🍬 in Godot 4 
-
 👨‍💻 Author
 Luis Moura
 Computer Engineering Student
